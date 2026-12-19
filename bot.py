@@ -1,17 +1,15 @@
 import asyncio
 import discord
-import logging
 import os
 
-from dotenv import load_dotenv
 from discord.ext import commands
 from discord.ext.commands import has_permissions
 
-load_dotenv()
-
-token = os.getenv("BOT_TOKEN")
-
-handler = logging.FileHandler(filename='discord.log', encoding='utf-8', mode='w')
+try:
+    token = os.environ['BOT_TOKEN']
+except KeyError:
+    print "Please set the environment variable BOT_TOKEN"
+    sys.exit(1)
 
 intents = discord.Intents.all()
 
@@ -39,5 +37,5 @@ async def tidy_error(ctx, error):
     if isinstance(error, commands.MissingPermissions):
         await ctx.send(':x: Try harder Hashimoto-san!')
 
-bot.run(token, log_handler=handler)
+bot.run(token)
 

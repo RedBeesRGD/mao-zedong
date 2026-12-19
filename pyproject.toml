@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mao-zedong"
+version = "0.0.1"
+authors = [
+	{ name="RedBees", email="dev@lensig.net" },
+]
+description = "A Discord moderation bot."
+readme = "README.md"
+requires-python = ">=3.14.10"
+classifiers = [
+	"Programming Language :: Python :: 3",
+	"License :: OSI Approved :: GNU Affero General Public License v3 (AGPLv3)",
+	"Operating System :: OS Independent",
+]
+
+dependencies = [
+	"discord.py >= 2.7.1"
+]
+
+[project.urls]
+Homepage = "https://github.com/RedBeesRGD/mao-zedong"
+Issues = "https://github.com/RedBeesRGD/mao-zedong/issues"

@@ -1,16 +1,14 @@
 # Mao Zedong
 
-Mao Zedong is a Discord moderation bot. It depends on discord.py and python-dotenv.
+Mao Zedong is a Discord moderation bot, using discord.py.
 
 # Usage
 
-Place a bot token in .env:
+- Run `pip install .` in the project directory to install all dependencies.
 
-```
-BOT_TOKEN=token
-```
+- Set the `BOT_TOKEN` environment variable on your host.
 
-Then, run the bot with `python bot.py`.
+- Then, run the bot with `python bot.py`.
 
 # Commands
 
