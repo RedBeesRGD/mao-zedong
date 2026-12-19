@@ -8,7 +8,7 @@ from discord.ext.commands import has_permissions
 try:
     token = os.environ['BOT_TOKEN']
 except KeyError:
-    print "Please set the environment variable BOT_TOKEN"
+    print("Please set the environment variable BOT_TOKEN")
     sys.exit(1)
 
 intents = discord.Intents.all()
