@@ -1,24 +1,25 @@
 [build-system]
-requires = ["setuptools>=84.2.1"]
+requires = ["setuptools>=84.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mao-zedong"
-version = "0.0.1"
+version = "0.1.0"
+license = "AGPL-3.0-only"
 authors = [
 	{ name="RedBees", email="dev@lensig.net" },
 ]
 description = "A Discord moderation bot."
 readme = "README.md"
-requires-python = ">=3.14.10"
+requires-python = ">=3.14"
 classifiers = [
 	"Programming Language :: Python :: 3",
-	"License :: OSI Approved :: GNU Affero General Public License v3 (AGPLv3)",
 	"Operating System :: OS Independent",
 ]
 
 dependencies = [
-	"discord.py >= 2.7.1"
+	"discord.py >= 2.7.0",
+	"psycopg[c] >= 3.3.0"
 ]
 
 [project.urls]
