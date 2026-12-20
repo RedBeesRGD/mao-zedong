@@ -11,7 +11,7 @@ These instructions require a systemd-based Linux system.
 - Run `pip install .` in the project directory to install dependencies.
     - You will also need the PostgreSQL libraries to be installed. Depending on your OS, this may come in a package such as `postgresql-libs` or `libpq-dev`.
 
-- Install [podman][https://podman.io/], and configure it for [rootless](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md) use.
+- Install [podman](https://podman.io/), and configure it for [rootless](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md) use.
 
 - Create the `maozedong-database-password` secret within Podman, defining the database password you would like to use.
     - For example: `printf 'P@ssw0rd!' | podman secret create --replace maozedong-database-password -`
@@ -30,7 +30,8 @@ All config is stored in environment variables.
 
 ```
 BOT_TOKEN=<token>
-POSTGRES_URL=<PostgreSQL connection string - with the default container, use postgresql://maozedong:<password>@localhost/maozedong>
+POSTGRES_URL=<PostgreSQL connection string - with the default container, use \
+                                             postgresql://maozedong:<password>@localhost/maozedong>
 POSTGRES_CONN_TIMEOUT=n <optional, default 5>
 ```
 
