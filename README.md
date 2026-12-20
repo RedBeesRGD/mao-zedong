@@ -31,7 +31,7 @@ All config is stored in environment variables.
 ```
 BOT_TOKEN=<token>
 POSTGRES_URL=<PostgreSQL connection string - with the default container, use \
-                                             postgresql://maozedong:<password>@localhost/maozedong>
+                                    postgresql://maozedong:<password>@localhost/maozedong>
 POSTGRES_CONN_TIMEOUT=n <optional, default 5>
 ```
 
