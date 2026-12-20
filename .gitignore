@@ -3,3 +3,4 @@ discord.log
 .direnv/*
 build/*
 *.egg-info
+*__pycache__*
