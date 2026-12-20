@@ -8,7 +8,7 @@ Mao Zedong is a Discord moderation bot, using discord.py.
 
 - Set the `BOT_TOKEN` environment variable on your host.
 
-- Then, run the bot with `python bot.py`.
+- Then, run the bot with `python src/main.py`.
 
 # Commands
 
