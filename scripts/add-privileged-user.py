@@ -3,15 +3,16 @@ import psycopg
 import sys
 import math
 
-def db_op(url, timeout, ids, op = 'set'):
+
+def db_op(url, timeout, ids, op="set"):
     try:
         with psycopg.connect(url, connect_timeout=timeout) as conn:
             try:
                 with conn.cursor() as cur:
-                    if op == 'set':
+                    if op == "set":
                         cur.executemany(
-                                "INSERT INTO privileged_users (id) VALUES (%s)",
-                                ids)
+                            "INSERT INTO privileged_users (id) VALUES (%s)", ids
+                        )
                         conn.commit()
                     cur.execute("SELECT id FROM privileged_users order by id")
                     for record in cur:
@@ -21,10 +22,12 @@ def db_op(url, timeout, ids, op = 'set'):
     except psycopg.OperationalError as exc:
         print(str(exc))
 
+
 def is_valid_snowflake(snowflake):
-    digits = int(math.log10(snowflake))+1
+    digits = int(math.log10(snowflake)) + 1
     if not 17 <= digits <= 19:
         raise ValueError
+
 
 if len(sys.argv) < 2:
     print(f"usage: python {os.path.basename(__file__)} [--list-users] <ids>")
@@ -40,8 +43,8 @@ timeout = os.getenv("POSTGRES_CONN_TIMEOUT", 5)
 
 ids = list()
 
-if sys.argv[1] == '--list-users':
-    db_op(url, timeout, ids, 'list')
+if sys.argv[1] == "--list-users":
+    db_op(url, timeout, ids, "list")
     sys.exit(0)
 
 for i in sys.argv[1:]:

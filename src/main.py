@@ -21,6 +21,7 @@ description = """A Discord moderation bot."""
 
 bot = commands.Bot(command_prefix="?", description=description, intents=intents)
 
+
 async def init_cogs():
     await bot.add_cog(Actions(bot))
     await bot.add_cog(Events(bot))

@@ -3,6 +3,7 @@ import sys
 
 cfgs = {}
 
+
 def cfg_init():
     try:
         cfgs["url"] = os.environ["POSTGRES_URL"]
@@ -12,4 +13,4 @@ def cfg_init():
         sys.exit(1)
 
     cfgs["timeout"] = os.getenv("POSTGRES_CONN_TIMEOUT", 5)
-    cfgs["run_migrations"] = os.getenv("RUN_MIGRATIONS", 'n')
+    cfgs["run_migrations"] = os.getenv("RUN_MIGRATIONS", "n")

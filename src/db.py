@@ -1,18 +1,20 @@
 import psycopg
 import sys
 
+
 def schema_init(cur):
     cur.execute("""
         CREATE TABLE IF NOT EXISTS privileged_users (
             id bigint PRIMARY KEY)
         """)
 
+
 def db_connect(url, timeout, run_migrations):
     try:
         with psycopg.connect(url, connect_timeout=timeout) as conn:
             try:
                 with conn.cursor() as cur:
-                    if run_migrations == 'y':
+                    if run_migrations == "y":
                         schema_init(cur)
                     cur.execute("""
                         SELECT EXISTS (
@@ -23,13 +25,16 @@ def db_connect(url, timeout, run_migrations):
                                 tablename = 'privileged_users'
                             );""")
                     if cur.fetchone()[0] == False:
-                        print("The database schema has not been initialized. Please run the bot again with RUN_MIGRATIONS=y.")
+                        print(
+                            "The database schema has not been initialized. Please run the bot again with RUN_MIGRATIONS=y."
+                        )
                         sys.exit(1)
             except (Exception, psycopg.DatabaseError) as error:
                 print(error)
     except psycopg.OperationalError as exc:
         print(str(exc))
         sys.exit(1)
+
 
 def is_user_privileged(url, timeout, id):
     try:

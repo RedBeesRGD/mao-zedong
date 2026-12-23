@@ -6,6 +6,7 @@ from discord.ext.commands import has_permissions
 from cfg import cfgs
 from db import is_user_privileged
 
+
 class Actions(commands.Cog):
     @commands.command()
     @commands.has_permissions(manage_messages=True)
