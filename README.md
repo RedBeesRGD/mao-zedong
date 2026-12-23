@@ -20,7 +20,9 @@ These instructions require a systemd-based Linux system.
     - This can be done by placing the container in `~/.config/containers/systemd`, then running `systemctl --user daemon-reload` to create the `maozedong-database` user service.
     - Then, start the service. It may take a couple minutes to download the PostgreSQL application image on the first run. Verify its status with `systemctl --user status maozedong-database`.
 
-- [Configure](#config) the bot.
+- [Configure](#config) the bot. `RUN_MIGRATIONS` should be set to `y` for the first run, to create the database schema.
+
+- If desired, use the `add-privileged-user.py` script in `scripts` to add one or more [User IDs](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID) which are allowed to run privileged commands.
 
 - Then, run the bot with `python src/main.py`.
 
@@ -32,7 +34,8 @@ All config is stored in environment variables.
 BOT_TOKEN=<token>
 POSTGRES_URL=<PostgreSQL connection string - with the default container, use \
                                     postgresql://maozedong:<password>@localhost/maozedong>
-POSTGRES_CONN_TIMEOUT=n <optional, default 5>
+RUN_MIGRATIONS=<y/n, default n>
+POSTGRES_CONN_TIMEOUT=<number, default 5>
 ```
 
 # Commands
@@ -43,6 +46,6 @@ All commands use the ? prefix.
 tidy <count>
     Bulk-deletes <count> messages, if the user has the Manage Messages permission.
 
-ping
+ping (privileged)
     Verifies the bot's operation.
 ```

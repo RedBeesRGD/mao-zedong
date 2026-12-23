@@ -3,6 +3,8 @@ import discord
 from discord.ext import commands
 from discord.ext.commands import has_permissions
 
+from cfg import cfgs
+from db import is_user_privileged
 
 class Actions(commands.Cog):
     @commands.command()
@@ -23,4 +25,5 @@ class Actions(commands.Cog):
 
     @commands.command()
     async def ping(self, ctx):
-        await ctx.send(":ping_pong:")
+        if is_user_privileged(cfgs["url"], cfgs["timeout"], ctx.message.author.id):
+            await ctx.send(":ping_pong:")
