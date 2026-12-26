@@ -1,32 +1,16 @@
-import asyncio
-import discord
-import os
-import psycopg
+import logging
 import sys
 
-from discord.ext import commands
-from actions import Actions
-from events import Events
+from bot import bot_init
 from cfg import cfg_init, cfgs
-from db import db_connect
-
-cfg_init()
-
-db_connect(cfgs["url"], cfgs["timeout"], cfgs["run_migrations"])
-
-intents = discord.Intents.default()
-intents.message_content = True
-
-description = """A Discord moderation bot."""
-
-bot = commands.Bot(command_prefix="?", description=description, intents=intents)
 
 
-async def init_cogs():
-    await bot.add_cog(Actions(bot))
-    await bot.add_cog(Events(bot))
+def main():
+    handler = logging.StreamHandler(stream=sys.stdout)
+    cfg_init()
+    bot = bot_init()
+    bot.run(cfgs["token"], log_handler=handler)
 
 
-asyncio.run(init_cogs())
-
-bot.run(cfgs["token"])
+if __name__ == "__main__":
+    main()

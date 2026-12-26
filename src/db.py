@@ -1,51 +1,42 @@
-import psycopg
-import sys
+import psycopg_pool
+
+from cfg import cfgs
 
 
-def schema_init(cur):
-    cur.execute("""
+async def schema_init(cur):
+    await cur.execute("""
         CREATE TABLE IF NOT EXISTS privileged_users (
             id bigint PRIMARY KEY)
         """)
 
 
-def db_connect(url, timeout, run_migrations):
-    try:
-        with psycopg.connect(url, connect_timeout=timeout) as conn:
-            try:
-                with conn.cursor() as cur:
-                    if run_migrations == "y":
-                        schema_init(cur)
-                    cur.execute("""
-                        SELECT EXISTS (
-                            SELECT FROM
-                                pg_tables
-                            WHERE
-                                schemaname = 'public' AND
-                                tablename = 'privileged_users'
-                            );""")
-                    if cur.fetchone()[0] == False:
-                        print(
-                            "The database schema has not been initialized. Please run the bot again with RUN_MIGRATIONS=y."
-                        )
-                        sys.exit(1)
-            except (Exception, psycopg.DatabaseError) as error:
-                print(error)
-    except psycopg.OperationalError as exc:
-        print(str(exc))
-        sys.exit(1)
+async def db_init():
+    pool = psycopg_pool.AsyncConnectionPool(
+        conninfo=cfgs["url"],
+        min_size=int(cfgs["pool_min"]),
+        max_size=int(cfgs["pool_max"]),
+        open=False,
+        check=psycopg_pool.AsyncConnectionPool.check_connection,
+        timeout=float(cfgs["timeout"]),
+        kwargs={"autocommit": True},
+    )
+    await pool.open(wait=True, timeout=float(cfgs["timeout"]))
+    return pool
 
 
-def is_user_privileged(url, timeout, id):
-    try:
-        with psycopg.connect(url, connect_timeout=timeout) as conn:
-            try:
-                with conn.cursor() as cur:
-                    cur.execute(t"SELECT id FROM privileged_users WHERE id = {id}")
-                    if cur.fetchone() == None:
-                        return False
-                    return True
-            except (Exception, psycopg.DatabaseError) as error:
-                print(error)
-    except psycopg.OperationalError as exc:
-        print(str(exc))
+async def db_check(pool):
+    async with pool.connection() as conn, conn.cursor() as cur:
+        if cfgs["run_migrations"] == "y":
+            await schema_init(cur)
+        await cur.execute("""
+            SELECT to_regclass('public.privileged_users')""")
+        if (await cur.fetchone())[0] is None:
+            raise RuntimeError(
+                "The database schema has not been initialized. Please run the bot again with RUN_MIGRATIONS=y."
+            )
+
+
+async def is_user_privileged(pool, user_id):
+    async with pool.connection() as conn, conn.cursor() as cur:
+        await cur.execute(t"SELECT 1 FROM privileged_users WHERE id = {user_id}")
+        return await cur.fetchone() is not None

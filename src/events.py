@@ -1,6 +1,6 @@
-import discord
-
 from discord.ext import commands
+
+from lib import log
 
 
 class Events(commands.Cog):
@@ -10,4 +10,4 @@ class Events(commands.Cog):
     @commands.Cog.listener()
     async def on_ready(self):
         assert self.bot.user is not None
-        print(f"We have logged in as {self.bot.user}")
+        log.print_blue(f"We have logged in as {self.bot.user}")

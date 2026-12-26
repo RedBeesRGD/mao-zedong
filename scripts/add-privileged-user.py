@@ -39,12 +39,12 @@ except KeyError as e:
     print(f"Please set the environment variable {e}")
     sys.exit(1)
 
-timeout = os.getenv("POSTGRES_CONN_TIMEOUT", 5)
+timeout = os.getenv("POSTGRES_CONN_TIMEOUT", "5")
 
 ids = list()
 
 if sys.argv[1] == "--list-users":
-    db_op(url, timeout, ids, "list")
+    db_op(url, float(timeout), ids, "list")
     sys.exit(0)
 
 for i in sys.argv[1:]:
