@@ -16,13 +16,13 @@ class Actions(commands.Cog):
             raise error
         elif isinstance(error, commands.BotMissingPermissions):
             await ctx.send(
-                    ":x: The bot lacks the needed permissions to perform this command."
+                ":x: The bot lacks the needed permissions to perform this command."
             )
         elif isinstance(error, commands.MissingPermissions):
             await ctx.send(":x: Try harder Hashimoto-san!")
-        elif isinstance(error, commands.MissingRequiredArgument):
-            pass
-        elif isinstance(error, commands.BadArgument):
+        elif isinstance(
+            error, (commands.MissingRequiredArgument, commands.BadArgument)
+        ):
             pass
         elif isinstance(error, discord.Forbidden):
             await ctx.send(

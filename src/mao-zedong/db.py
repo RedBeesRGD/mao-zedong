@@ -1,7 +1,5 @@
 import psycopg_pool
 
-from cfg import cfgs
-
 
 async def schema_init(cur):
     await cur.execute("""
@@ -10,23 +8,23 @@ async def schema_init(cur):
         """)
 
 
-async def db_init():
+async def db_init(config):
     pool = psycopg_pool.AsyncConnectionPool(
-        conninfo=cfgs["url"],
-        min_size=int(cfgs["pool_min"]),
-        max_size=int(cfgs["pool_max"]),
+        conninfo=config.postgres_url,
+        min_size=int(config.pool_min),
+        max_size=int(config.pool_max),
         open=False,
         check=psycopg_pool.AsyncConnectionPool.check_connection,
-        timeout=float(cfgs["timeout"]),
+        timeout=float(config.database_timeout),
         kwargs={"autocommit": True},
     )
-    await pool.open(wait=True, timeout=float(cfgs["timeout"]))
+    await pool.open(wait=True, timeout=float(config.database_timeout))
     return pool
 
 
-async def db_check(pool):
+async def db_check(pool, config):
     async with pool.connection() as conn, conn.cursor() as cur:
-        if cfgs["run_migrations"] == "y":
+        if config.run_migrations:
             await schema_init(cur)
         await cur.execute("""
             SELECT to_regclass('public.privileged_users')""")

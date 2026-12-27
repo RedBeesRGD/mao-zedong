@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mao-zedong"
-version = "0.3.0"
+version = "0.4.0"
 license = "AGPL-3.0-only"
 authors = [
 	{ name="RedBees", email="dev@lensig.net" },
@@ -19,10 +19,17 @@ classifiers = [
 
 dependencies = [
 	"discord.py >= 2.7.0",
-	"psycopg[c] >= 3.3.0",
-	"ruff >= 0.17.0"
+	"psycopg[c] >= 3.3.0"
 ]
 
 [project.urls]
 Homepage = "https://github.com/RedBeesRGD/mao-zedong"
 Issues = "https://github.com/RedBeesRGD/mao-zedong/issues"
+
+[project.optional-dependencies]
+dev = [
+	"ruff >= 0.17.0"
+]
+
+[project.scripts]
+mao-zedong = "main:main"

@@ -1,6 +1,5 @@
 .env
-discord.log
-.direnv/*
-build/*
+.direnv/
+build/
 *.egg-info
 *__pycache__*

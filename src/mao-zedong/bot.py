@@ -8,14 +8,18 @@ from events import Events
 
 
 class Bot(commands.Bot):
+    config = None
+    pool = None
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.config = kwargs.get("config")
         self.pool: psycopg_pool.AsyncConnectionPool | None = None
 
     async def setup_hook(self):
         try:
-            self.pool = await db_init()
-            await db_check(self.pool)
+            self.pool = await db_init(self.config)
+            await db_check(self.pool, self.config)
             await self.add_cog(Actions(self))
             await self.add_cog(Events(self))
         except BaseException:
@@ -29,11 +33,3 @@ class Bot(commands.Bot):
         finally:
             if self.pool is not None:
                 await self.pool.close()
-
-
-def bot_init():
-    intents = discord.Intents.default()
-    intents.message_content = True
-    description = """A Discord moderation bot."""
-
-    return Bot(command_prefix="?", description=description, intents=intents)
