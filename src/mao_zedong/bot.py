@@ -1,8 +1,8 @@
 import psycopg_pool
+from discord.ext import commands
 
 from .actions import Actions
 from .db import db_check, db_init
-from discord.ext import commands
 from .events import Events
 
 

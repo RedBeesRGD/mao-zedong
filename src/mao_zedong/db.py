@@ -11,14 +11,14 @@ async def schema_init(cur):
 async def db_init(config):
     pool = psycopg_pool.AsyncConnectionPool(
         conninfo=config.postgres_url,
-        min_size=int(config.pool_min),
-        max_size=int(config.pool_max),
+        min_size=config.pool_min,
+        max_size=config.pool_max,
         open=False,
         check=psycopg_pool.AsyncConnectionPool.check_connection,
         timeout=float(config.database_timeout),
         kwargs={"autocommit": True},
     )
-    await pool.open(wait=True, timeout=float(config.database_timeout))
+    await pool.open(wait=True, timeout=config.database_timeout)
     return pool
 
 

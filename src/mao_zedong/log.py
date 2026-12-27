@@ -1,8 +1,8 @@
 import sys
-from enum import Enum
+from enum import StrEnum
 
 
-class Colors(str, Enum):
+class Colors(StrEnum):
     RED = "\033[31m"
     BLUE = "\033[34m"
     END = "\033[0m"
@@ -27,3 +27,4 @@ def print_blue(*args, **kwargs):
 def error(*args, **kwargs):
     print_red(*args, **kwargs)
     sys.exit(1)
+

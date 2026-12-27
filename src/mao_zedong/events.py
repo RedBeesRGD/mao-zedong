@@ -1,6 +1,6 @@
-from .log import print_blue
-
 from discord.ext import commands
+
+from .log import print_blue
 
 
 class Events(commands.Cog):
