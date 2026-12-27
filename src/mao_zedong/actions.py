@@ -1,8 +1,8 @@
 import discord
+
+from .db import is_user_privileged
 from discord.ext import commands
 from psycopg import Error as PGError
-
-from db import is_user_privileged
 
 
 class Actions(commands.Cog):

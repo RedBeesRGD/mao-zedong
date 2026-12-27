@@ -8,8 +8,9 @@ Mao Zedong requires the Message Content [privileged intent](https://support-dev.
 
 These instructions require a systemd-based Linux system.
 
-- Run `pip install .` in the project directory to install dependencies.
+- Run `pip install .` in the project directory to install the package.
     - You will also need the PostgreSQL libraries to be installed. Depending on your OS, this may come in a package such as `postgresql-libs` or `libpq-dev`.
+    - For development, you can instead run `pip install -e .[dev]` - this will make changes persist after the package is installed, as well as installing the development dependencies.
 
 - Install [podman](https://podman.io/), and configure it for [rootless](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md) use.
 
@@ -24,7 +25,7 @@ These instructions require a systemd-based Linux system.
 
 - If desired, use the `add-privileged-user.py` script in `scripts` to add one or more [User IDs](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID) which are allowed to run privileged commands.
 
-- Then, run the bot with `python src/main.py`.
+- Then, run the bot with `mao-zedong`.
 
 # Config
 
@@ -35,7 +36,7 @@ BOT_TOKEN=<token>
 POSTGRES_URL=<PostgreSQL connection string - with the default container, use \
                                     postgresql://maozedong:<password>@localhost/maozedong>
 RUN_MIGRATIONS=<y/n, default n>
-POSTGRES_CONN_TIMEOUT=<number, default 5>
+DATABASE_TIMEOUT=<number, default 5>
 ```
 
 # Commands

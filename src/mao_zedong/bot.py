@@ -1,10 +1,9 @@
-import discord
 import psycopg_pool
-from discord.ext import commands
 
-from actions import Actions
-from db import db_check, db_init
-from events import Events
+from .actions import Actions
+from .db import db_check, db_init
+from discord.ext import commands
+from .events import Events
 
 
 class Bot(commands.Bot):

@@ -1,5 +1,4 @@
 import sys
-
 from enum import Enum
 
 
@@ -28,4 +27,3 @@ def print_blue(*args, **kwargs):
 def error(*args, **kwargs):
     print_red(*args, **kwargs)
     sys.exit(1)
-

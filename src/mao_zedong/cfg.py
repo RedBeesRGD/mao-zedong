@@ -1,5 +1,4 @@
 import os
-
 from dataclasses import dataclass, fields
 
 
@@ -30,4 +29,3 @@ class Config:
         if isinstance(default, float):
             return float(value)
         return value
-

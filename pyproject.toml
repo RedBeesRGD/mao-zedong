@@ -32,4 +32,4 @@ dev = [
 ]
 
 [project.scripts]
-mao-zedong = "main:main"
+mao-zedong = "mao_zedong.__main__:main"
