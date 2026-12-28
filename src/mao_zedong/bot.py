@@ -1,4 +1,5 @@
 import psycopg_pool
+import discord
 from discord.ext import commands
 
 from .actions import Actions
@@ -11,9 +12,12 @@ class Bot(commands.Bot):
     pool = None
 
     def __init__(self, *args, **kwargs):
+        kwargs["command_prefix"] = ""
         super().__init__(*args, **kwargs)
+
         self.config = kwargs.get("config")
         self.pool: psycopg_pool.AsyncConnectionPool | None = None
+        self.guild = discord.Object(id=768950193399791617)
 
     async def setup_hook(self):
         try:
@@ -21,6 +25,9 @@ class Bot(commands.Bot):
             await db_check(self.pool, self.config)
             await self.add_cog(Actions(self))
             await self.add_cog(Events(self))
+            self.tree.clear_commands(guild=self.guild)
+            self.tree.copy_global_to(guild=self.guild)
+            await self.tree.sync(guild=self.guild)
         except BaseException:
             if self.pool is not None:
                 await self.pool.close()

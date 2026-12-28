@@ -41,11 +41,11 @@ DATABASE_TIMEOUT=<number, default 5>
 
 # Commands
 
-All commands use the ? prefix.
+All commands are registered as Discord slash commands. Type `/` followed by a command name for usage information.
 
 ```
 tidy <count>
-    Bulk-deletes <count> messages, if the user has the Manage Messages permission.
+    Bulk-deletes <count> messages, if the user has the Manage Messages permission. Count must be 1-300.
 
 ping (privileged)
     Verifies the bot's operation.

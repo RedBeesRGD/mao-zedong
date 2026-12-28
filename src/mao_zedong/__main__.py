@@ -19,7 +19,9 @@ def main():
     intents = discord.Intents.default()
     intents.message_content = True
 
-    bot = Bot(command_prefix=COMMAND_PREFIX, config=config, intents=intents)
+    description = """A Discord moderation bot."""
+
+    bot = Bot(command_prefix=COMMAND_PREFIX, config=config, description=description, intents=intents)
     bot.run(config.bot_token, log_handler=logging.StreamHandler(stream=sys.stdout))
 
 
