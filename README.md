@@ -38,6 +38,8 @@ POSTGRES_URL=<PostgreSQL connection string - with the default container, use \
                                     postgresql://maozedong:<password>@localhost/maozedong>
 RUN_MIGRATIONS=<y/n, default n>
 DATABASE_TIMEOUT=<number, default 5>
+POOL_MIN=<number, default 1>
+POOL_MAX=<number, default 5>
 ```
 
 # Commands
