@@ -10,6 +10,7 @@ These instructions require a systemd-based Linux system.
 
 - Run `pip install .` in the project directory to install the package.
     - You will also need the PostgreSQL libraries to be installed. Depending on your OS, this may come in a package such as `postgresql-libs` or `libpq-dev`.
+    - A C compiler is also necessary.
     - For development, you can instead run `pip install -e .[dev]` - this will make changes persist after the package is installed, as well as installing the development dependencies.
 
 - Install [podman](https://podman.io/), and configure it for [rootless](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md) use.
@@ -37,6 +38,8 @@ POSTGRES_URL=<PostgreSQL connection string - with the default container, use \
                                     postgresql://maozedong:<password>@localhost/maozedong>
 RUN_MIGRATIONS=<y/n, default n>
 DATABASE_TIMEOUT=<number, default 5>
+POOL_MIN=<number, default 1>
+POOL_MAX=<number, default 5>
 ```
 
 # Commands
