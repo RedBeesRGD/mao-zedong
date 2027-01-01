@@ -26,8 +26,9 @@ class Actions(commands.Cog):
             print_red(
                 f"db error in {interaction.command}: {type(error).__name__}: {error}"
             )
-            await notify_owner(self.bot,
-                    f"db error in {interaction.command}: {type(error).__name__}: {error}"
+            await notify_owner(
+                self.bot,
+                f"db error in {interaction.command}: {type(error).__name__}: {error}",
             )
         elif isinstance(error, app_commands.BotMissingPermissions):
             await self._respond(
@@ -43,7 +44,9 @@ class Actions(commands.Cog):
             )
         else:
             print_red(f"unhandled error in {interaction.command}: {error!r}")
-            await notify_owner(self.bot, f"db error in {interaction.command}: {error!r}")
+            await notify_owner(
+                self.bot, f"db error in {interaction.command}: {error!r}"
+            )
             await self._respond(interaction, ":x: Something went wrong.")
 
     @app_commands.command()
