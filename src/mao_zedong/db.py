@@ -1,5 +1,7 @@
 import psycopg_pool
 
+from .log import error
+
 
 async def schema_init(cur):
     await cur.execute("""
@@ -29,7 +31,7 @@ async def db_check(pool, config):
         await cur.execute("""
             SELECT to_regclass('public.privileged_users')""")
         if (await cur.fetchone())[0] is None:
-            raise RuntimeError(
+            error(
                 "The database schema has not been initialized. Please run the bot again with RUN_MIGRATIONS=y."
             )
 

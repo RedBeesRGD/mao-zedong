@@ -19,6 +19,13 @@ class Actions(commands.Cog):
         else:
             await interaction.response.send_message(content, ephemeral=True)
 
+    def is_privileged():
+        async def predicate(interaction):
+            if await is_user_privileged(interaction.client.pool, interaction.user.id):
+                return True
+            raise app_commands.MissingPermissions(["privileged"])
+        return app_commands.check(predicate)
+
     async def cog_app_command_error(self, interaction, error):
         error = getattr(error, "original", error)
         if isinstance(error, (InterfaceError, DatabaseError)):
@@ -30,6 +37,8 @@ class Actions(commands.Cog):
                 self.bot,
                 f"db error in {interaction.command}: {type(error).__name__}: {error}",
             )
+            print_red(f"db error in {interaction.command}: {type(error).__name__}: {error}")
+            await self._respond(interaction, ":x: A database error has occurred.")
         elif isinstance(error, app_commands.BotMissingPermissions):
             await self._respond(
                 interaction,
@@ -50,6 +59,7 @@ class Actions(commands.Cog):
             await self._respond(interaction, ":x: Something went wrong.")
 
     @app_commands.command()
+    @app_commands.default_permissions(manage_messages=True)
     @app_commands.checks.has_permissions(manage_messages=True)
     @app_commands.checks.bot_has_permissions(
         manage_messages=True, read_message_history=True
@@ -68,9 +78,7 @@ class Actions(commands.Cog):
             pass
 
     @app_commands.command()
+    @is_privileged()
     async def ping(self, interaction):
         """Checks the bot's operation."""
-        if await is_user_privileged(self.bot.pool, interaction.user.id):
-            await interaction.response.send_message(":ping_pong:")
-        else:
-            raise app_commands.MissingPermissions(["privileged"])
+        await interaction.response.send_message(":ping_pong:")
