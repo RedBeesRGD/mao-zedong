@@ -1,11 +1,11 @@
 import discord
 from discord import app_commands
 from discord.ext import commands
-
-from psycopg import InterfaceError, DatabaseError
+from psycopg import DatabaseError, InterfaceError
 
 from .db import is_user_privileged
 from .log import print_red
+from .notify import notify_owner
 
 
 class Actions(commands.Cog):
@@ -23,26 +23,34 @@ class Actions(commands.Cog):
         error = getattr(error, "original", error)
         if isinstance(error, (InterfaceError, DatabaseError)):
             await self._respond(interaction, ":x: A database error has occurred.")
-            print_red(f"db error in {interaction.command}: {type(error).__name__}: {error}")
+            print_red(
+                f"db error in {interaction.command}: {type(error).__name__}: {error}"
+            )
+            await notify_owner(self.bot,
+                    f"db error in {interaction.command}: {type(error).__name__}: {error}"
+            )
         elif isinstance(error, app_commands.BotMissingPermissions):
             await self._respond(
                 interaction,
-                ":x: The bot lacks the needed permissions to perform this command."
+                ":x: The bot lacks the needed permissions to perform this command.",
             )
         elif isinstance(error, app_commands.MissingPermissions):
             await self._respond(interaction, ":x: Try harder Hashimoto-san!")
         elif isinstance(error, discord.Forbidden):
             await self._respond(
                 interaction,
-                ":x: The bot lacks the needed permissions to perform this command."
+                ":x: The bot lacks the needed permissions to perform this command.",
             )
         else:
             print_red(f"unhandled error in {interaction.command}: {error!r}")
+            await notify_owner(self.bot, f"db error in {interaction.command}: {error!r}")
             await self._respond(interaction, ":x: Something went wrong.")
 
     @app_commands.command()
     @app_commands.checks.has_permissions(manage_messages=True)
-    @app_commands.checks.bot_has_permissions(manage_messages=True, read_message_history=True)
+    @app_commands.checks.bot_has_permissions(
+        manage_messages=True, read_message_history=True
+    )
     async def tidy(self, interaction, number: app_commands.Range[int, 1, 300]):
         """Mass-deletes messages."""
         await interaction.response.defer(ephemeral=True, thinking=True)

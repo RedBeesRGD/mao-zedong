@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mao-zedong"
-version = "1.0.0"
+version = "1.1.0"
 license = "AGPL-3.0-only"
 authors = [
 	{ name="RedBees", email="dev@lensig.net" },

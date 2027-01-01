@@ -23,7 +23,7 @@ These instructions require a systemd-based Linux system.
 
 - [Configure](#config) the bot. `RUN_MIGRATIONS` should be set to `y` for the first run, to create the database schema.
 
-- If desired, use the `add-privileged-user.py` script in `scripts` to add one or more [User IDs](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID) which are allowed to run privileged commands.
+- If desired, use the `add-privileged-user.py` script in `scripts` to add one or more [User IDs](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID) which are allowed to run privileged commands. The `BOT_OWNER` environment variable can also be set to define a bot owner user for error notifications.
 
 - Then, run the bot with `mao-zedong`.
 
@@ -37,6 +37,7 @@ POSTGRES_URL=<PostgreSQL connection string - with the default container, use \
                                     postgresql://maozedong:<password>@localhost/maozedong>
 RUN_MIGRATIONS=<y/n, default n>
 DATABASE_TIMEOUT=<number, default 5>
+BOT_OWNER=<snowflake, optional>
 ```
 
 # Commands

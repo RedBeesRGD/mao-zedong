@@ -21,7 +21,12 @@ def main():
 
     description = """A Discord moderation bot."""
 
-    bot = Bot(command_prefix=COMMAND_PREFIX, config=config, description=description, intents=intents)
+    bot = Bot(
+        command_prefix=COMMAND_PREFIX,
+        config=config,
+        description=description,
+        intents=intents,
+    )
     bot.run(config.bot_token, log_handler=logging.StreamHandler(stream=sys.stdout))
 
 

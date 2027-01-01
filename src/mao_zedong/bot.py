@@ -1,5 +1,5 @@
-import psycopg_pool
 import discord
+import psycopg_pool
 from discord.ext import commands
 
 from .actions import Actions

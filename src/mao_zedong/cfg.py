@@ -10,6 +10,7 @@ class Config:
     run_migrations: ... = False
     pool_min: ... = 1
     pool_max: ... = 5
+    bot_owner: ... = 0
 
     def __post_init__(self):
         for f in fields(self):
